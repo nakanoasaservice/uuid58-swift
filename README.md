@@ -1,7 +1,7 @@
 # uuid58 for Swift
 
 Swift implementation of
-[uuid58](https://github.com/nakanoasaservice/uuid58/blob/main/spec/SPEC.md):
+[uuid58](https://nakanoasaservice.github.io/uuid58/spec/):
 a fixed 22-character Base58 encoding for 128-bit UUIDs.
 
 ```text

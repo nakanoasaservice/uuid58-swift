@@ -29,7 +29,7 @@ struct UUID58Tests {
 
   // Swift's String equality uses Unicode canonical equivalence. Parsing must
   // not: these inputs are canonically equivalent to nothing valid, but make
-  // sure precomposed and decomposed forms are both rejected (SPEC.md 4.1).
+  // sure precomposed and decomposed forms are both rejected (spec 4.1).
   @Test(arguments: [
     "XDY9dmBbcMBXqcRvYw8xJ\u{E9}",  // é, precomposed (22 characters)
     "XDY9dmBbcMBXqcRvYw8xJe\u{301}",  // e + combining acute
@@ -65,7 +65,7 @@ struct UUID58Tests {
       (UInt64.max >> 1, UInt64.max), (UInt64.max, UInt64.max - 1), (UInt64.max, UInt64.max),
     ]
     let encoded = values.map { uuid58Encode(high: $0.0, low: $0.1) }
-    // Compare by UTF-8 bytes, as SPEC.md 3.2 requires.
+    // Compare by UTF-8 bytes, as spec 3.2 requires.
     for (a, b) in zip(encoded, encoded.dropFirst()) {
       #expect(Array(a.utf8).lexicographicallyPrecedes(Array(b.utf8)))
     }

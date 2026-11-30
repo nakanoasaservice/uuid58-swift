@@ -4,7 +4,7 @@ import Testing
 @testable import UUID58
 
 // Conformance tests against the language-neutral test vectors of the uuid58
-// specification (SPEC.md, Section 8). `vectors.json` is a copy of
+// specification (Section 8). `vectors.json` is a copy of
 // spec/vectors.json from https://github.com/nakanoasaservice/uuid58.
 
 struct Vectors: Decodable {
@@ -95,7 +95,7 @@ struct ConformanceTests {
     #expect(try uuid58Decode(c.uuid58) == c.uuid)
     #expect(isUuid58(c.uuid58))
 
-    // Bytes, in big-endian order, derived from `uuid` (SPEC.md 8.1).
+    // Bytes, in big-endian order, derived from `uuid` (spec 8.1).
     let bytes = hexBytes(c.uuid.replacingOccurrences(of: "-", with: ""))
     #expect(try uuid58Encode(bytes: bytes) == c.uuid58)
     #expect(try uuid58Encode(bytes: Data(bytes)) == c.uuid58)
@@ -123,7 +123,7 @@ struct ConformanceTests {
   }
 
   // Includes the vectors marked `lenient`: they are accepted only by
-  // JavaScript 1.x (SPEC.md 9.1) and must be rejected here.
+  // JavaScript 1.x (spec 9.1) and must be rejected here.
   @Test(arguments: Vectors.shared.encode.invalid)
   func encodeInvalid(_ c: Vectors.Invalid) {
     let kind = thrownKind { try uuid58Encode(c.input) }

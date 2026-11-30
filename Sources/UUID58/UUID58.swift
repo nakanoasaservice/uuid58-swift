@@ -1,7 +1,7 @@
 import Foundation
 
 // An implementation of the uuid58 specification:
-// https://github.com/nakanoasaservice/uuid58/blob/main/spec/SPEC.md
+// https://nakanoasaservice.github.io/uuid58/spec/
 //
 // All parsing works on the UTF-8 bytes of a string. Swift's `String` and
 // `Character` comparisons use Unicode canonical equivalence, which the
@@ -161,7 +161,7 @@ private func bytes(of uuid: UUID) -> [UInt8] {
   ]
 }
 
-/// Encodes 16 big-endian bytes as 22 Base58 digits (SPEC.md Section 3.1).
+/// Encodes 16 big-endian bytes as 22 Base58 digits (spec Section 3.1).
 private func encodeBytes(_ input: [UInt8]) -> String {
   var value = input
   var out = [UInt8](repeating: alphabetBytes[0], count: 22)
@@ -179,9 +179,9 @@ private func encodeBytes(_ input: [UInt8]) -> String {
   return String(decoding: out, as: UTF8.self)
 }
 
-/// Decodes a uuid58 string to 16 big-endian bytes (SPEC.md Section 4).
+/// Decodes a uuid58 string to 16 big-endian bytes (spec Section 4).
 private func decodeToBytes(_ s: String) throws(UUID58Error) -> [UInt8] {
-  // Length is measured in UTF-8 bytes (SPEC.md Section 4.1).
+  // Length is measured in UTF-8 bytes (spec Section 4.1).
   let input = Array(s.utf8)
   guard input.count == 22 else { throw .invalidLength }
 
@@ -207,7 +207,7 @@ private func decodeToBytes(_ s: String) throws(UUID58Error) -> [UInt8] {
   return value
 }
 
-/// Parses a UUID string in one of the two forms of SPEC.md Section 5.1.
+/// Parses a UUID string in one of the two forms of spec Section 5.1.
 private func parseUUIDString(_ s: String) throws(UUID58Error) -> [UInt8] {
   let input = Array(s.utf8)
   let hyphenated: Bool
